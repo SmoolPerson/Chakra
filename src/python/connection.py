@@ -1,7 +1,9 @@
 from ctypes import Structure, c_int, c_bool, c_double, c_char_p, CDLL, POINTER, c_ubyte, cast, c_uint
-import numpy as np;
+import numpy as np
 import pygame
 import time
+import os
+import sys
 
 class Config(Structure):
     _fields_ = [
@@ -20,7 +22,20 @@ class Config(Structure):
         ("ITERATION_CHECK", c_bool),
         ("GPU", c_bool)  # new field added
     ]
-lib = CDLL('./build/libmandelbrot.so')
+
+def is_bundled():
+    # PyInstaller sets 'frozen' to True and creates a temporary folder in '_MEIPASS'
+    return hasattr(sys, '_MEIPASS')
+lib = None
+if is_bundled():
+    print("Running as bundle", getattr(sys, '_MEIPASS', os.path.abspath(".")))
+    base_path = getattr(sys, '_MEIPASS', os.path.abspath("."))
+    lib = CDLL(base_path + '/build/libmandelbrot.so')
+else:
+    print("Running as normal app")
+    cwd = os.path.dirname(os.path.realpath(__file__))
+    lib = CDLL(cwd + '/../../build/libmandelbrot.so')
+
 def init_gpu():
     lib.gpu_init.restype = None
     lib.gpu_init()
@@ -84,10 +99,7 @@ def get_mandelbrot(config, res):
 def get_default_config():
     import os
     cwd = os.getcwd()
-    try: 
-        lib = CDLL(f'{cwd}/build/libmandelbrot.so')
-    except:
-        raise Exception("Failed to load libmandelbrot.so")
+
     lib.get_default_config.restype = Config
     cfg = lib.get_default_config()
     return cfg
