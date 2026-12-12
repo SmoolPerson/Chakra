@@ -1,6 +1,7 @@
 #include <cmath>
 #include "cfstruct.hpp"
 #include "fractalmath.hpp"
+#include <cstddef>
 
 // File for things that are related to math
 

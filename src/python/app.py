@@ -100,11 +100,11 @@ def generate_mandelbrot(context, do_in_thread=True):
     # TODO: Make a config.json file to store these values instead of hardcoding them
     config.MAX_ITER = 600
     config.ANTI_ALIASING = 1
-    config.ANTI_ALIASING_NUM_PTS = 100
+    config.ANTI_ALIASING_NUM_PTS = 15
     config.COLOR_STEP_MULTIPLIER = color_step
     config.COLOR_OFFSET = 0
     config.ITERATION_CHECK = 1
-    config.GPU = True
+    config.GPU = False
     if do_in_thread:
         thread = t.Thread(target=get_mandelbrot, kwargs={"config": config, "res": res})
         thread.start()

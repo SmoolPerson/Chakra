@@ -14,9 +14,9 @@ if ! command -v gcc-15 >/dev/null 2>&1; then
     brew install gcc@15
 fi
 
-# Check if homebrew python3 is installed
-if ! brew list python >/dev/null 2>&1; then
-    brew install python
+# Check if homebrew python3.14 is installed
+if ! brew list python3.14 >/dev/null 2>&1; then
+    brew install python@3.14
 fi
 
 clang++ -x objective-c++ -shared -fPIC -Wall -o "$build_path/libmandelbrot.so" "$C_path/lodepng.c" "$C_path/color.cpp" "$C_path/meta.cpp" "$C_path/fractalmath.cpp" "$METAL_path/gpu_bridge.mm" -lm -fobjc-arc -framework Metal -framework Foundation -framework AppKit -framework MetalKit
